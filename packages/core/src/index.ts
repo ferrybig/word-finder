@@ -32,7 +32,12 @@ export type {
 } from "./types.js";
 
 // Connections
-export { buildConnections, connections4x4 } from "./connections.js";
+export {
+	buildConnections,
+	buildHexConnections,
+	connections4x4,
+	hexConnections4x4,
+} from "./connections.js";
 
 // Trie
 export {

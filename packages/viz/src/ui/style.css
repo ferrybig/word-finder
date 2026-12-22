@@ -4,6 +4,257 @@
 	color-scheme: light dark;
 }
 
+/* Mini grid — compact board display */
+.mini-grid-wrapper {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+}
+
+.mini-grid-wrapper.best .mini-grid {
+	outline: 2px solid #22c55e;
+	outline-offset: 1px;
+	border-radius: 4px;
+}
+
+.mini-grid {
+	display: grid;
+	gap: 1px;
+}
+
+.mini-cell {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 24px;
+	height: 24px;
+	background: rgba(128, 128, 128, 0.1);
+	border-radius: 3px;
+	font-size: 0.7rem;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+.mini-cell.highlight {
+	background: rgba(245, 158, 11, 0.4);
+	outline: 1px solid #f59e0b;
+}
+
+.mini-score {
+	font-size: 0.65rem;
+	font-family: monospace;
+	color: #888;
+}
+
+.mini-grid-wrapper.best .mini-score {
+	color: #22c55e;
+	font-weight: bold;
+}
+
+/* Generation view */
+.generation-view {
+	display: flex;
+	flex-direction: column;
+	gap: 0.75rem;
+}
+
+.gen-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	font-size: 0.85rem;
+}
+
+.gen-number {
+	font-weight: bold;
+}
+
+.gen-stats {
+	color: #888;
+	font-family: monospace;
+	font-size: 0.75rem;
+}
+
+.gen-up { color: #22c55e; }
+.gen-down { color: #ef4444; }
+
+.gen-toolbar {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	margin-bottom: 0.75rem;
+}
+
+.regenerate-btn {
+	padding: 0.4rem 0.8rem;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	background: transparent;
+	cursor: pointer;
+	color: inherit;
+	font-size: 0.8rem;
+}
+
+.regenerate-btn:hover {
+	background: rgba(128, 128, 128, 0.1);
+}
+
+.gen-summary {
+	font-size: 0.75rem;
+	color: #888;
+	font-family: monospace;
+}
+
+/* Fitness chart */
+.fitness-chart {
+	margin-bottom: 0.5rem;
+}
+
+.fitness-label {
+	font-size: 0.7rem;
+	font-family: monospace;
+	color: #888;
+	margin-bottom: 2px;
+}
+
+.fitness-range {
+	opacity: 0.6;
+}
+
+.fitness-svg {
+	width: 100%;
+	height: 60px;
+	display: block;
+}
+
+.fitness-line {
+	fill: none;
+	stroke: #4a9eff;
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+
+.fitness-dot {
+	fill: #4a9eff;
+}
+
+/* Generation boards */
+.gen-boards {
+	display: flex;
+	gap: 0.75rem;
+	flex-wrap: wrap;
+}
+
+.gen-board {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	padding: 6px;
+	border-radius: 6px;
+	border: 1px solid transparent;
+	width: 111px; /* 99px grid + 12px padding */
+	box-sizing: border-box;
+}
+
+.gen-board.best {
+	border-color: rgba(34, 197, 94, 0.3);
+	background: rgba(34, 197, 94, 0.05);
+}
+
+.gen-board-info {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 1px;
+	font-size: 0.6rem;
+	width: 100%;
+	min-height: 2.2em; /* reserve space for 2 lines */
+}
+
+.gen-word-count {
+	color: #888;
+	font-family: monospace;
+}
+
+.gen-mutation {
+	color: #f59e0b;
+	font-family: monospace;
+	font-size: 0.55rem;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+
+.gen-mutation-weight {
+	opacity: 0.6;
+}
+
+/* Mutation detail rows */
+.gen-mutations {
+	border-top: 1px solid rgba(128, 128, 128, 0.15);
+	padding-top: 0.5rem;
+}
+
+.gen-mutations-header {
+	font-size: 0.7rem;
+	color: #888;
+	margin-bottom: 4px;
+}
+
+.gen-mutation-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 0;
+	font-size: 0.7rem;
+}
+
+.gen-mutation-arrow {
+	color: #888;
+}
+
+.gen-mutation-detail {
+	font-family: monospace;
+	color: #f59e0b;
+}
+
+.gen-mutation-reason {
+	color: #888;
+	font-size: 0.65rem;
+}
+
+.gen-empty {
+	padding: 2rem;
+	text-align: center;
+	color: #888;
+}
+
+/* Mode toggle */
+.mode-toggle {
+	display: flex;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.mode-toggle button {
+	padding: 0.5rem 1.25rem;
+	border: 1px solid #ccc;
+	border-radius: 6px;
+	background: transparent;
+	cursor: pointer;
+	font-size: 0.85rem;
+	color: inherit;
+}
+
+.mode-toggle button.active {
+	background: #4a9eff;
+	color: white;
+	border-color: #4a9eff;
+}
+
 .app {
 	padding: 1rem;
 	max-width: 1000px;
@@ -392,4 +643,121 @@ header h2 {
 	background: transparent;
 	color: inherit;
 	font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   Hex grid styles
+   ========================================================================== */
+
+.hex-grid-svg {
+	display: block;
+}
+
+.hex-cell {
+	fill: rgba(128, 128, 128, 0.1);
+	stroke: rgba(128, 128, 128, 0.3);
+	stroke-width: 1;
+	transition: fill 0.15s, stroke 0.15s;
+}
+
+.hex-cell.in-path {
+	fill: rgba(74, 158, 255, 0.2);
+	stroke: #4a9eff;
+	stroke-width: 2;
+}
+
+.hex-cell.current {
+	fill: rgba(74, 158, 255, 0.4);
+	stroke: #4a9eff;
+	stroke-width: 2;
+}
+
+.hex-letter {
+	font-size: 1.2rem;
+	font-weight: bold;
+	text-transform: uppercase;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+.hex-path-order {
+	font-size: 0.55rem;
+	fill: #4a9eff;
+	font-weight: bold;
+	pointer-events: none;
+}
+
+.hex-path-line {
+	stroke: #4a9eff;
+	stroke-width: 3;
+	stroke-linecap: round;
+	opacity: 0.7;
+}
+
+/* Hex mini grid */
+.hex-mini-svg {
+	display: block;
+}
+
+.hex-mini-cell {
+	fill: rgba(128, 128, 128, 0.1);
+	stroke: rgba(128, 128, 128, 0.2);
+	stroke-width: 0.5;
+}
+
+.hex-mini-cell.highlight {
+	fill: rgba(245, 158, 11, 0.4);
+	stroke: #f59e0b;
+	stroke-width: 1;
+}
+
+.hex-mini-letter {
+	font-size: 0.45rem;
+	font-weight: bold;
+	text-transform: uppercase;
+	fill: currentColor;
+	pointer-events: none;
+}
+
+/* Shape toggle */
+.shape-toggle {
+	display: flex;
+	gap: 0.25rem;
+}
+
+.shape-toggle button {
+	padding: 0.3rem 0.6rem;
+	border: 1px solid #ccc;
+	border-radius: 4px;
+	background: transparent;
+	cursor: pointer;
+	font-size: 0.75rem;
+	color: inherit;
+	display: flex;
+	align-items: center;
+	gap: 0.3rem;
+}
+
+.shape-toggle button.active {
+	background: #4a9eff;
+	color: white;
+	border-color: #4a9eff;
+}
+
+.shape-hint {
+	font-size: 0.6rem;
+	opacity: 0.6;
+}
+
+/* Mode bar — subtitle + shape toggle on one row */
+.mode-bar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 0.5rem;
+	gap: 1rem;
+}
+
+.mode-bar .subtitle {
+	margin: 0;
 }
