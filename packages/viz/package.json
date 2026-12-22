@@ -1,0 +1,21 @@
+{
+	"name": "@word-finder/viz",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Interactive step-through visualizer for word-finder algorithms, using a Vite plugin to instrument the core code",
+	"scripts": {
+		"dev": "node build.mjs dev",
+		"build": "node build.mjs build",
+		"tsc": "tsc --noEmit"
+	},
+	"dependencies": {
+		"preact": "^11.1.0"
+	},
+	"devDependencies": {
+		"@types/node": "^26.6.5",
+		"esbuild": "^0.28.2",
+		"typescript": "^7.0.2",
+		"vite": "^7.2.4"
+	}
+}
