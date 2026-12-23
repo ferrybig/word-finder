@@ -1,75 +1,59 @@
-# React + TypeScript + Vite
+# word-finder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Algorithms for finding words in letter grids (Boggle/Squares-style) and
+generating high-quality puzzle boards. Supports both square (8-way) and
+hexagonal (6-way) board topologies.
 
-Currently, two official plugins are available:
+## Packages
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### `@word-finder/core`
 
-## React Compiler
+Zero-dependency TypeScript package with the core algorithms:
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- **Word search** — 4 variants: recursive/iterative × binary-search/trie
+- **Scoring** — evaluate how "good" a board is as a puzzle
+- **Generation** — genetic algorithm that evolves better boards over generations
+- **Connections** — adjacency lists for square and hexagonal grids
 
-Note: This will impact Vite dev & build performances.
+```ts
+import { buildConnections, findWords, makeGoodRandomGrid } from "@word-finder/core";
 
-## Expanding the ESLint configuration
+const connections = buildConnections(4);
+const dict = ["cat", "dog", "rat"]; // must be sorted
+const grid = "cabdognratcharxx";   // 4×4 as flat string
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+const words = findWords(connections, grid, dict);
+const goodBoard = makeGoodRandomGrid(16, { connections, dict });
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+See [`packages/core/README.md`](packages/core/README.md) for full API docs.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Interactive visualization
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+An interactive step-through visualizer lives in the blog post:
+[**Generating word puzzle boards**](https://www.ferrybig.nl/tech/generating-word-puzzle-boards).
+It lets you watch each algorithm variant execute step by step, switch between
+square and hexagonal boards, and watch the genetic algorithm evolve boards
+over generations.
+
+## Benchmarks
+
+```sh
+npm run build:core
+npm run benchmark
 ```
+
+Compares all 4 search variants on a 50,000-word dictionary. Typical results:
+iterative+trie is fastest (~2ms), recursive+binary is slowest (~6ms).
+
+## Project structure
+
+```
+packages/core/   @word-finder/core — the algorithms (publishable)
+benchmarks/      Performance comparison of all 4 variants
+src/             Original React app (v1, kept for reference)
+```
+
+## License
+
+MIT
